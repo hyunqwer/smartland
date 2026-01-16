@@ -3,1474 +3,457 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who's Your Mommy? - 5 Day Learning Mockup</title>
-    <!-- Load Tailwind CSS -->
+    <title>스마트랜드 - 알에서 깨어나는 영어 친구</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* --- Child-Friendly Color Palette --- */
-        :root {
-            --color-primary: #10b981; /* Emerald 500 - Main button/action */
-            --color-secondary: #fde047; /* Yellow 300 - AI/Accent */
-            --color-success: #10b981; /* Emerald 500 - Success */
-            --color-neutral: #fef08a; /* Yellow 100 - Background */
-            --color-accent-pink: #fb7185; /* Rose 400 - Accent/Borders */
-            --color-indigo: #4f46e5;
-        }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--color-neutral);
-            padding: 1rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f4f8;
+            overflow: hidden; /* Prevent scrolling for app-like feel */
         }
-        .activity-card {
-            min-height: 450px;
-            /* Playful shadow and exaggerated rounding */
-            border: 4px solid var(--color-accent-pink); 
-            box-shadow: 8px 8px 0px 0px rgba(251, 113, 133, 0.7); /* Pink shadow */
+        .font-jua {
+            font-family: 'Jua', sans-serif;
         }
-        .header-card {
-            border: 3px solid var(--color-primary);
-            box-shadow: 4px 4px 0px 0px rgba(16, 185, 129, 0.5); /* Green shadow */
-        }
-        .btn-primary {
-            background-color: var(--color-primary);
-            transition: transform 0.1s, box-shadow 0.1s;
-            font-weight: 900;
-            /* Stronger button look */
-            border: 3px solid #059669; /* Darker emerald border */
-            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.2); 
-        }
-        .btn-primary:hover {
-            background-color: #059669;
-            box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.3); 
-        }
-        .btn-primary:active {
-            transform: translateY(4px);
-            box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2); 
-        }
-        .speech-bubble {
-            background-color: white;
+        
+        /* Egg Shape */
+        .egg {
+            width: 180px;
+            height: 240px;
+            background: radial-gradient(circle at 30% 30%, #fffbf0, #ffeaa7);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), 0 20px 30px rgba(0,0,0,0.15);
             position: relative;
-            padding: 1rem;
-            border-radius: 2rem; /* More rounded */
-            border-bottom-left-radius: 0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-        .speech-bubble-ai {
-            background-color: var(--color-secondary);
-            color: #4a2e00; 
-            border: 2px solid #eab308; /* Yellow border */
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-        }
-        .speech-bubble-ai::before {
-            border-bottom-color: var(--color-secondary);
-        }
-        
-        /* Conceptual Memo Box (Korean) */
-        .memo-box {
-            background-color: #fff9e6; /* Very light cream/yellow */
-            border: 3px dashed #f6ad55; /* Orange dashed border */
-            padding: 1rem;
-            margin-bottom: 1.5rem;
-            border-radius: 1rem;
-            font-size: 1.1rem;
-            color: #4a2e00; /* Dark brown text */
-            font-weight: 700;
-            text-align: left;
-            width: 100%;
-        }
-        
-        .word-card {
             cursor: pointer;
-            user-select: none;
-            transition: all 0.2s;
-            border-radius: 1rem; /* Softened card rounding */
-            font-weight: 800;
-            border: 2px solid #5b21b6; /* Purple border */
-            box-shadow: 2px 2px 0px 0px rgba(91, 33, 182, 0.5);
-        }
-        /* Style for manual navigation buttons */
-        #prev-activity-button, #next-activity-button {
-            border-radius: 9999px; /* Full rounded/pill shape */
-            font-weight: 800;
+            transition: all 0.3s ease;
+            z-index: 10;
         }
 
-        /* Day Navigation Button Styles (Custom Logic in JS) */
-        .day-btn-current {
-            background-color: var(--color-primary) !important;
-            color: white !important;
-            border: 3px solid var(--color-primary) !important;
-            box-shadow: 0 0 0 4px var(--color-secondary); /* Yellow ring effect */
+        /* Animations */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02) translateY(-5px); }
         }
-        .day-btn-completed {
-            background-color: var(--color-success) !important;
-            color: white !important;
-            border: 3px solid #059669;
+        .animate-breathe {
+            animation: breathe 3s infinite ease-in-out;
         }
-        
-        /* Emoji specific styles */
-        .emoji {
-            font-size: 4rem; /* Large enough for visibility */
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Cracks */
+        .crack {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .crack path {
+            fill: none;
+            stroke: #e6c27e;
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        /* Speech Bubble */
+        .bubble {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Jua', sans-serif;
+            font-size: 1.1rem;
+            color: #4a4a4a;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid white;
+        }
+        .bubble.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* Cards */
+        .play-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .play-card:active {
+            transform: scale(0.95);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
     </style>
 </head>
-<body>
+<body class="bg-slate-100 flex items-center justify-center h-screen">
 
-<div id="app" class="flex flex-col items-center p-0 md:p-4 min-h-screen">
-    <!-- TTS Enablement Message -->
-    <div id="tts-warning" class="w-full max-w-4xl p-2 bg-yellow-400 text-gray-800 text-center font-bold rounded-lg mb-4 hidden">
-        🔊 Click anywhere on the screen to enable AI voice playback.
-    </div>
-
-    <!-- Header: Title and Day Navigation -->
-    <header class="w-full max-w-4xl mb-6 flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-3xl header-card">
-        <h1 class="text-3xl font-extrabold text-gray-800 mb-2 md:mb-0">Book 1: Who's Your Mommy?</h1>
-        <div id="day-navigation" class="flex space-x-2">
-            <!-- Day buttons will be generated here -->
-        </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main class="w-full max-w-4xl bg-white p-6 md:p-10 rounded-3xl activity-card flex flex-col items-center justify-between relative">
+    <!-- Mobile Frame -->
+    <div class="relative w-full max-w-md h-full max-h-[850px] bg-white sm:rounded-[3rem] shadow-2xl overflow-hidden flex flex-col">
         
-        <!-- AI Message/Instruction Area -->
-        <div id="ai-message" class="w-full mb-6 z-20">
-            <!-- Message will be dynamically inserted -->
-        </div>
-
-        <!-- Activity Area -->
-        <div id="activity-area" class="flex-grow w-full flex flex-col items-center justify-center p-4 z-20">
-            <!-- Day-specific content will be inserted here -->
-            <div class="text-gray-500 text-center">Loading activities...</div>
-        </div>
-
-        <!-- Action Button (Internal/Automatic Continue, e.g., Day 3 reveal) -->
-        <div class="w-full mt-6 flex justify-center z-20">
-            <button id="main-action-button" class="btn-primary text-white text-lg font-bold py-3 px-8 rounded-full shadow-xl hover:shadow-2xl hidden">
-                Next Step
-            </button>
-        </div>
-        
-        <!-- Manual Activity Navigation Controls -->
-        <div class="w-full mt-8 flex justify-between max-w-lg items-center z-20">
-            <button id="prev-activity-button" class="bg-gray-400 text-white text-base font-bold py-3 px-6 rounded-full shadow-lg hover:bg-gray-500" onclick="navigateManual(-1)">
-                ◀ Prev Activity
-            </button>
-            <span id="activity-counter" class="text-lg font-extrabold text-gray-700"></span>
-            <button id="next-activity-button" class="btn-primary text-white text-base font-bold py-3 px-6 rounded-full shadow-lg" onclick="navigateManual(1)">
-                Next Activity ▶
-            </button>
-        </div>
-    </main>
-    
-    <!-- Toast/Feedback Area -->
-    <div id="feedback-toast" class="fixed bottom-5 right-5 p-4 rounded-3xl shadow-2xl text-white font-semibold transition-opacity duration-300 opacity-0 bg-success-500 z-50">
-        <!-- Feedback messages go here -->
-    </div>
-
-</div>
-
-<script>
-    // --- Configuration and State ---
-    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-    
-    // The uploaded image contains all animals and sounds. We will reference it.
-    const IMAGE_URL = "uploaded:YSL3_APE_b01_bg02th.jpg-a665a64f-b644-4d4c-93d5-587d8cdf6d04";
-
-    const content = {
-        title: "Who’s Your Mommy?",
-        words: ['dog', 'cat', 'cow', 'hen'],
-        sounds: ['bow-wow', 'meow meow', 'moo moo', 'peep peep'],
-        sentences: [
-            "My mommy is a dog.",
-            "My mommy is a cat.",
-            "My mommy is a cow.",
-            "My mommy is a hen.",
-        ],
-        // Image URLs replaced with Emoji strings (UPDATED for differentiation)
-        animalData: [
-            // Mother Emoji / Baby Emoji distinction
-            { name: 'dog', sound: 'bow-wow', sentence: "My mommy is a dog.", motherEmoji: '🐕', babyEmoji: '🐶' },
-            { name: 'cat', sound: 'meow meow', sentence: "My mommy is a cat.", motherEmoji: '🐈', babyEmoji: '🐱' },
-            { name: 'cow', sound: 'moo moo', sentence: "My mommy is a cow.", motherEmoji: '🐄', babyEmoji: '🐮' },
-            { name: 'hen', sound: 'peep peep', sentence: "My mommy is a hen.", motherEmoji: '🐔', babyEmoji: '🐥' }
-        ]
-    };
-    
-    // Helper function to escape single quotes for inline JS attributes (BUG FIX)
-    function escapeJS(str) {
-        if (typeof str !== 'string') return str;
-        return str.replace(/'/g, "\\'"); // Escapes ' to \'
-    }
-
-    // Helper function to render emoji as HTML
-    function renderEmoji(data, type = 'mother', sizeClass = 'text-4xl', borderClass = 'border-pink-400', clickHandler = null) {
-        const emoji = data[type + 'Emoji'] || data.emoji; // Use motherEmoji, babyEmoji, or fallback
-        const interactiveClass = clickHandler ? 'cursor-pointer' : '';
-        const clickAttr = clickHandler ? `onclick="${clickHandler}"` : '';
-
-        return `
-            <div class="${interactiveClass} flex items-center justify-center" ${clickAttr}>
-                <div class="emoji ${sizeClass} p-2 rounded-full shadow-md border-4 ${borderClass}">${emoji}</div>
+        <!-- Header -->
+        <header class="absolute top-0 left-0 w-full p-6 z-30 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                <span class="font-jua text-xl text-slate-700">SmartLand</span>
             </div>
-        `;
-    }
+            <button onclick="toggleMode()" id="modeBtn" class="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-slate-500 border border-slate-200 shadow-sm">
+                부모 모드 OFF
+            </button>
+        </header>
 
-    let appState = {
-        currentDay: 1,
-        progress: {
-            day1: { a1_previewed: false, a2_guessed_count: 0, completed: false },
-            day2: { a1_listen_count: 0, a2_match_count: 0, a3_sound_count: 0, a4_scramble_count: 0, stamp: false, completed: false },
-            day3: { a1_said: false, a2_revealed: false, a3_built_dog: false, a4_built_cat: false, completed: false },
-            day4: { a1_roleplay_count: 0, a2_sound_count: 0, a3_order_correct: false, completed: false },
-            day5: { a1_word_count: 0, a2_sentence_count: 0, a3_recorded: false, completed: false },
-        },
-        currentActivity: 1,
-        activeQuestionIndex: 0, // Tracks current question within a multi-question activity
-        activeData: null // For current activity data (e.g., current quiz question, word match state)
-    };
-    
-    // --- DOM Elements Declaration (moved to global scope for function access, but will be initialized later) ---
-    let dayNavElement, aiMessageElement, activityAreaElement, actionButton, activityCounter, prevActivityButton, nextActivityButton, feedbackToast, ttsWarning;
-
-    // --- Web Speech API TTS Setup ---
-    const synth = window.speechSynthesis;
-    let availableVoices = [];
-    let ttsEnabled = false;
-
-    // Function to load voices and select a suitable one
-    function loadVoices() {
-        availableVoices = synth.getVoices();
-        // Try to find a good English voice first, then fall back
-        let selectedVoice = availableVoices.find(voice => voice.lang === 'en-US' && (voice.name.includes('Google') || voice.name.includes('Siri'))) || 
-                           availableVoices.find(voice => voice.lang.startsWith('en')) || 
-                           availableVoices[0];
-        return selectedVoice;
-    }
-
-    // Load voices after they are ready (important for Chrome)
-    if (synth.onvoiceschanged !== undefined) {
-        synth.onvoiceschanged = loadVoices;
-    }
-
-    // Global listener to enable TTS after first user interaction
-    document.addEventListener('click', () => {
-        if (!ttsEnabled && synth) {
-            // Attempt a silent speak to wake the engine and satisfy browser requirements
-            const testUtterance = new SpeechSynthesisUtterance('');
-            synth.speak(testUtterance);
-            ttsEnabled = true;
-            if (ttsWarning) {
-                 ttsWarning.classList.add('hidden');
-            }
-        }
-    }, { once: true });
-
-
-    // --- Guidance Messages Map (Korean) ---
-    // (Conceptual explanations for the memo box)
-    const conceptualMessages = {
-        'day1-1': '✅ 컨셉: 스토리 미리보기\n\n이야기 표지와 등장하는 동물들을 순서대로 보면서 내용에 대한 흥미와 친숙함을 높입니다. (문장/읽기 학습 없음)',
-        'day1-2': '✅ 컨셉: 알 것 같은 느낌 만들기\n\n아기 동물의 엄마를 추측하며 이야기를 능동적으로 예측해 봅니다. 정답/오답 피드백을 통해 \'알 것 같은 느낌\'만 형성하는 것이 목표입니다.',
-        'day2-1': '✅ 컨셉: 듣고 단어 찾기\n\n울음소리(Sound)를 듣고 해당 동물 그림(Word)을 찾으며, 청각 정보를 시각 정보와 연결하여 단어를 인지합니다.',
-        'day2-2': '✅ 컨셉: 단어 연결 및 인지\n\n그림(Animal)과 글자 카드(Word)를 매칭하며 단어의 형태를 시각적으로 확실히 익힙니다.',
-        'day2-3': '✅ 컨셉: 청각 연상 보너스\n\n동물의 울음소리(Sound)를 다시 들으며 해당 동물 그림(Emoji)을 선택하여 단어의 청각적 기억을 강화합니다.',
-        'day2-4': '✅ 컨셉: 단어 철자 완성\n\n단어의 철자 카드를 순서대로 클릭하여 단어(Word)를 구성해보며 단어의 구조를 익힙니다.',
-        'day3-1': '✅ 컨셉: 문장 연상 및 발화 유도\n\n그림을 보고 자유롭게 말하게 하여(Say First) 학습자의 생각을 이끌어낸 후, 곧바로 정답 문장을 공개합니다.',
-        'day3-2': '✅ 컨셉: 문장 노출 및 청각 인식\n\n정답 문장을 애니메이션으로 보여주고 AI 음성으로 들려주어 문장 전체를 시각적, 청각적으로 인지하게 합니다.',
-        'day3-3': '✅ 컨셉: 문장 구성(Dog)\n\n문장(Sentence)을 구성하는 단어 카드를 순서대로 조립하며, 문장을 \'읽게 시키지 않고\' 만드는 과정에서 자연스럽게 읽기 경험을 유도합니다.',
-        'day3-4': '✅ 컨셉: 문장 구성(Cat)\n\n다른 단어(Cat)로 한 번 더 문장 조립 활동을 반복하며 문장 구조를 완전히 숙달합니다.',
-        'day4-1': '✅ 컨셉: 역할극 말하기\n\nAI의 질문에 적절한 문장을 선택하여 대화하는 형식으로 말하기 경험(Role-Play)을 제공합니다. (총 4개 동물)',
-        'day4-2': '✅ 컨셉: 소리 기반 문장 선택\n\n울음소리(Sound)를 듣고 해당 문장(Sentence)을 선택하여, 청각 자극을 문장 출력과 연결하는 활용 경험에 집중합니다.',
-        'day4-3': '✅ 컨셉: 스토리 순서 이해\n\n이야기 속 동물들의 등장 순서를 맞추며 스토리의 흐름과 이해도를 확인합니다.',
-        'day5-1': '✅ 컨셉: 단어 평가\n\n소리 듣고 그림 찾기 형식의 미니 평가를 통해 5일간 학습한 단어 인지도를 최종 점검합니다.',
-        'day5-2': '✅ 컨셉: 문장 평가\n\n그림 보고 문장 선택하기 형식의 미니 평가를 통해 문장 독해 능력을 최종 점검합니다.',
-        'day5-3': '✅ 컨셉: 음성 포트폴리오 저장\n\n학습한 문장을 직접 녹음하고 저장하여, 학부모에게 학습 결과(말할 수 있는 문장)를 시각적으로 보여줍니다.',
-    };
-
-    const maxActivitiesMap = { day1: 2, day2: 4, day3: 4, day4: 3, day5: 3 };
-
-
-    /** Shows a temporary toast message. */
-    function showToast(message, isSuccess = true) {
-        feedbackToast.textContent = message;
-        feedbackToast.className = `fixed bottom-5 right-5 p-4 rounded-3xl shadow-2xl text-white font-semibold transition-opacity duration-300 z-50 ${isSuccess ? 'bg-success' : 'bg-red-500'} opacity-100`;
-        
-        setTimeout(() => {
-            feedbackToast.classList.add('opacity-0');
-        }, 3000);
-    }
-
-    /** Simulates AI voice playback. */
-    function simulateAiVoice(text) {
-        if (!synth) {
-             console.error("Web Speech API not supported.");
-             showToast(`(TTS Not Supported) AI Voice: "${text}"`, false);
-             return;
-        }
-
-        if (synth.speaking) {
-            synth.cancel();
-        }
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        
-        let voice = loadVoices();
-        
-        // Use English voice for English content, Korean voice for Korean content (mainly memo/toast)
-        if (/[가-힣]/.test(text)) {
-            voice = availableVoices.find(v => v.lang.startsWith('ko')) || voice;
-            utterance.lang = 'ko-KR';
-        } else {
-             utterance.lang = 'en-US';
-             if (text.length > 20) {
-                 utterance.rate = 0.9;
-             }
-        }
-        
-        if(voice) {
-            utterance.voice = voice;
-        }
-
-        synth.speak(utterance);
-    }
-
-    /** Gets the guidance message for the current activity. */
-    function getConceptualMessage(day, activity) {
-        return conceptualMessages[`day${day}-${activity}`] || 'Conceptual Memo is ready.';
-    }
-    
-    /** Renders the conceptual text to the memo box. */
-    function renderMemo() {
-        const message = getConceptualMessage(appState.currentDay, appState.currentActivity);
-        const memoHtml = `
-            <div class="memo-box">
-                <p class="font-extrabold text-lg text-gray-800">활동 컨셉 메모 (KOR)</p>
-                <div class="mt-1 text-sm text-gray-700">${message.replace(/\n/g, '<br>')}</div>
+        <!-- CHILD MODE (Main) -->
+        <main id="childMode" class="flex-1 relative w-full h-full bg-gradient-to-b from-sky-100 to-green-50 flex flex-col items-center justify-center overflow-hidden transition-all duration-500">
+            
+            <!-- Background Decorations -->
+            <div class="absolute top-20 right-[-20px] opacity-50">
+                <i data-lucide="cloud" class="w-24 h-24 text-white fill-white"></i>
             </div>
-        `;
-        // Inject the memo box directly into the activity area structure
-        return memoHtml;
-    }
-    
-    /** * Handles manual navigation between activities and days.
-     */
-    window.navigateManual = function(direction) {
-        if (synth && synth.speaking) {
-            synth.cancel();
-        }
-        
-        const dayKey = `day${appState.currentDay}`;
-        const maxActivities = maxActivitiesMap[dayKey];
-        const newActivity = appState.currentActivity + direction;
+            <div class="absolute top-40 left-[-20px] opacity-60 delay-700">
+                <i data-lucide="cloud" class="w-16 h-16 text-white fill-white"></i>
+            </div>
+            
+            <!-- XP Progress (Hidden logic, visual subtlety) -->
+            <div class="absolute top-24 w-48 h-2 bg-slate-200/50 rounded-full overflow-hidden">
+                <div id="growthBar" class="h-full bg-yellow-400 w-0 transition-all duration-1000"></div>
+            </div>
+            <div class="absolute top-20 text-xs text-slate-400 font-medium">성장 에너지</div>
 
-        if (newActivity >= 1 && newActivity <= maxActivities) {
-            appState.currentActivity = newActivity;
-            appState.activeQuestionIndex = 0;
-            appState.activeData = null; // Reset activity state on manual navigation
-            renderApp();
-        } else if (newActivity < 1) {
-            if (appState.currentDay > 1) {
-                appState.currentDay--;
-                const prevDayKey = `day${appState.currentDay}`;
-                appState.currentActivity = maxActivitiesMap[prevDayKey];
-                appState.activeData = null;
-                renderApp();
-            } else {
-                showToast("This is the first activity of Day 1.", false);
-            }
-        } else if (newActivity > maxActivities) {
-            if (appState.currentDay < 5) {
-                appState.currentDay++;
-                appState.currentActivity = 1;
-                appState.activeData = null;
-                renderApp();
-            } else {
-                showToast("This is the last activity of Day 5.", false);
-            }
-        }
-    }
-
-    /**
-     * Handles automatic progression logic (used internally, e.g., on Day 3 reveal action).
-     * Since this is a mockup, this primarily handles internal multi-step completion now.
-     */
-    function nextActivity(dayKey) {
-        // Logic for advancing internal steps when using the main button (e.g., Day 3 Step 2 -> Step 3)
-        // Since we are in free navigation mode, the main button is only used for singular internal steps.
-        // It always calls navigateManual(1) if clicked.
-        navigateManual(1);
-    }
-
-    /** Renders the current view based on the state. */
-    function renderApp() {
-        renderDayNavigation();
-        updateManualNavigationUI(); 
-        
-        const dayKey = `day${appState.currentDay}`;
-
-        // Ensure internal continue button is hidden by default
-        actionButton.classList.add('hidden');
-        actionButton.onclick = () => nextActivity(dayKey);
-
-        // Render Day-specific content
-        if (appState.progress[dayKey] && appState.progress[dayKey].completed) {
-             renderDayComplete(dayKey, `Day ${appState.currentDay} Completed!`, appState.currentDay === 5);
-             return;
-        }
-
-        switch(appState.currentDay) {
-            case 1: renderDay1(); break;
-            case 2: renderDay2(); break;
-            case 3: renderDay3(); break;
-            case 4: renderDay4(); break;
-            case 5: renderDay5(); break;
-            default: activityAreaElement.innerHTML = `<div class="text-3xl text-gray-500">End of Mockup</div>`;
-        }
-    }
-    
-    function updateManualNavigationUI() {
-        const dayKey = `day${appState.currentDay}`;
-        const maxActivities = maxActivitiesMap[dayKey] || 0;
-
-        activityCounter.textContent = `Activity ${appState.currentActivity} / ${maxActivities}`;
-
-        const isFirst = (appState.currentDay === 1 && appState.currentActivity === 1);
-        const isLast = (appState.currentDay === 5 && appState.currentActivity === maxActivities);
-        
-        prevActivityButton.disabled = isFirst;
-        nextActivityButton.disabled = isLast;
-        
-        prevActivityButton.classList.toggle('opacity-50', isFirst);
-        prevActivityButton.classList.toggle('cursor-not-allowed', isFirst);
-
-        nextActivityButton.classList.toggle('opacity-50', isLast);
-        nextActivityButton.classList.toggle('cursor-not-allowed', isLast);
-    }
-
-
-    // ====================================================================
-    // Day 1: Story Preview Day (2 Activities)
-    // ====================================================================
-    function renderDay1() {
-        const key = 'day1';
-        setAiMessage("Today is Story Preview Day!");
-        const memo = renderMemo();
-
-        if (appState.currentActivity === 1) { 
-            // 1️⃣ Story Preview
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div id="story-preview-container" class="flex flex-col items-center justify-center space-y-6">
-                    <div class="text-5xl font-extrabold text-indigo-700">${content.title}</div>
-                    ${renderEmoji({emoji: '📘'}, 'mother', 'text-8xl', 'border-accent-pink')}
-                    <div id="story-stage" class="text-xl text-gray-500">Cover and title check.</div>
+            <!-- The EGG / Character Container -->
+            <div class="relative mt-[-40px]">
+                <div id="speechBubble" class="bubble">안에 누가 있을까?</div>
+                
+                <!-- Egg Element -->
+                <div id="theEgg" class="egg animate-breathe" onclick="interactEgg()">
+                    <!-- Cracks (SVG) -->
+                    <svg class="crack" viewBox="0 0 100 130">
+                        <path id="crack1" d="M50,20 L45,35 L55,45 L40,60" style="opacity:0" />
+                        <path id="crack2" d="M50,20 L45,35 L55,45 L40,60 L50,80 L35,90" style="opacity:0" />
+                        <path id="crack3" d="M50,10 L50,120 M10,60 L90,60" style="stroke-width: 2; opacity:0" />
+                    </svg>
                 </div>
-            `;
-            
-            actionButton.classList.add('hidden');
-            
-            // Clear previous animation if it was running
-            if (window.previewInterval) clearInterval(window.previewInterval); 
 
-            let stage = 0;
-            const stages = content.animalData;
-            
-            simulateAiVoice("Who’s your mommy? Let’s find out!");
+                <!-- Hatched Character (Hidden Initially) -->
+                <div id="character" class="hidden flex-col items-center animate-float cursor-pointer" onclick="talkCharacter()">
+                    <div class="w-40 h-40 bg-yellow-100 rounded-full flex items-center justify-center shadow-lg border-4 border-white relative">
+                        <i data-lucide="bird" class="w-24 h-24 text-yellow-500 fill-yellow-200"></i>
+                        <div class="absolute bottom-2 right-4 w-4 h-4 bg-pink-300 rounded-full opacity-50"></div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <h2 class="font-jua text-2xl text-slate-700">안녕! 나는 조이(Joy)야</h2>
+                        <p class="text-sm text-slate-500 mt-1">너의 놀이가 나를 깨웠어!</p>
+                    </div>
+                </div>
+            </div>
 
-            window.previewInterval = setInterval(() => {
-                const stageDiv = document.getElementById('story-stage');
-                if (stageDiv) {
-                    if (stage < stages.length) {
-                        const animal = stages[stage];
-                        // TTS: Play animal name during sequential preview (Mother emoji)
-                        simulateAiVoice(animal.name); 
-                        stageDiv.innerHTML = `<div class="text-3xl font-bold text-gray-800">${animal.name.toUpperCase()} appears!</div>
-                                            ${renderEmoji(animal, 'mother', 'text-6xl', 'border-pink-400')}`;
-                        stage++; 
-                    } else {
-                        clearInterval(window.previewInterval);
-                        // Activity is complete, set progress flag but don't force navigation
-                        appState.progress[key].a1_previewed = true;
-                        showToast("Preview animation complete! Use the Next button to proceed.", true);
-                    }
-                } else {
-                     // Stop interval if element is no longer in DOM (user navigated away)
-                    clearInterval(window.previewInterval);
-                }
+            <!-- Floor/Grass -->
+            <div class="absolute bottom-0 w-full h-1/3 bg-gradient-to-t from-green-100/80 to-transparent pointer-events-none"></div>
+
+            <!-- Daily Play Cards (Bottom Sheet) -->
+            <div id="cardSection" class="absolute bottom-8 w-full px-6 z-20 transition-all duration-500 translate-y-0">
+                <div class="flex justify-between items-end mb-4">
+                    <h3 class="font-jua text-lg text-slate-700">오늘의 놀이 카드</h3>
+                    <span class="text-xs text-slate-500 bg-white/60 px-2 py-1 rounded-lg">1개만 해도 충분해요!</span>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- Card 1 -->
+                    <div onclick="playActivity(1)" class="play-card bg-white p-3 rounded-2xl shadow-lg border-b-4 border-blue-100 flex flex-col items-center gap-2 cursor-pointer h-32 justify-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-blue-400"></div>
+                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center group-hover:bg-blue-100 transition-colors">
+                            <i data-lucide="music" class="text-blue-500 w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-600 text-center">Story<br>Song</span>
+                        <div id="check1" class="hidden absolute top-2 right-2 bg-green-500 text-white rounded-full p-0.5">
+                            <i data-lucide="check" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div onclick="playActivity(2)" class="play-card bg-white p-3 rounded-2xl shadow-lg border-b-4 border-pink-100 flex flex-col items-center gap-2 cursor-pointer h-32 justify-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-pink-400"></div>
+                        <div class="w-12 h-12 bg-pink-50 rounded-full flex items-center justify-center group-hover:bg-pink-100 transition-colors">
+                            <i data-lucide="palette" class="text-pink-500 w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-600 text-center">Color<br>Play</span>
+                         <div id="check2" class="hidden absolute top-2 right-2 bg-green-500 text-white rounded-full p-0.5">
+                            <i data-lucide="check" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div onclick="playActivity(3)" class="play-card bg-white p-3 rounded-2xl shadow-lg border-b-4 border-purple-100 flex flex-col items-center gap-2 cursor-pointer h-32 justify-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-purple-400"></div>
+                        <div class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center group-hover:bg-purple-100 transition-colors">
+                            <i data-lucide="book-open" class="text-purple-500 w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-600 text-center">E-book<br>Read</span>
+                         <div id="check3" class="hidden absolute top-2 right-2 bg-green-500 text-white rounded-full p-0.5">
+                            <i data-lucide="check" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- PARENT MODE (Dashboard) -->
+        <div id="parentMode" class="hidden absolute inset-0 bg-slate-50 z-40 pt-20 px-6 flex-col">
+            <h2 class="font-jua text-2xl text-slate-800 mb-6">오늘의 안심 리포트</h2>
+            
+            <!-- Summary Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-4">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="smile" class="text-green-600 w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs font-bold">총체적 평가</p>
+                        <p class="text-slate-800 font-bold text-lg">균형 잡힌 놀이 중이에요!</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg">
+                    "오늘은 <span class="text-blue-600 font-bold">노래</span>와 <span class="text-pink-600 font-bold">미술</span> 활동을 골고루 했어요. 한 가지에 치우치지 않고 아주 잘하고 있습니다."
+                </p>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs text-slate-400 mb-1">총 놀이 시간</p>
+                    <p class="text-2xl font-bold text-slate-700">18분</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs text-slate-400 mb-1">획득한 알</p>
+                    <p class="text-2xl font-bold text-slate-700">1개</p>
+                </div>
+            </div>
+
+            <!-- Tip -->
+            <div class="bg-yellow-50 border border-yellow-100 p-4 rounded-2xl flex gap-3 items-start">
+                <i data-lucide="lightbulb" class="text-yellow-500 w-5 h-5 mt-0.5 shrink-0"></i>
+                <div>
+                    <p class="text-sm font-bold text-yellow-800 mb-1">엄마를 위한 팁</p>
+                    <p class="text-xs text-yellow-700 leading-relaxed">아이가 오늘 배운 'Colors' 노래를 함께 흥얼거려 주면 학습 효과가 2배가 됩니다.</p>
+                </div>
+            </div>
+
+             <div class="mt-auto mb-8 text-center">
+                <p class="text-xs text-slate-400">교재 [Book 3]를 완료하면 새로운 알을 얻을 수 있어요.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // State
+        let clickCount = 0;
+        let xp = 0;
+        let isHatched = false;
+        let isParentMode = false;
+
+        // Elements
+        const egg = document.getElementById('theEgg');
+        const bubble = document.getElementById('speechBubble');
+        const growthBar = document.getElementById('growthBar');
+        const crack1 = document.getElementById('crack1');
+        const crack2 = document.getElementById('crack2');
+        const character = document.getElementById('character');
+        const cardSection = document.getElementById('cardSection');
+        
+        // Messages
+        const sleepMessages = ["안에 누가 있을까?", "아직 자고 있어", "놀아주면 깨어날 수 있어", "따뜻해..."];
+        const crackMessages = ["들려...?", "조금만 더...", "거의 다 왔어!"];
+        const hatchMessages = ["안녕! 나 깨어났어", "나랑 같이 놀자!", "만나서 반가워!"];
+        const charMessages = ["오늘 정말 재밌었어!", "내일 또 놀자", "사랑해!"];
+
+        function showBubble(text) {
+            bubble.innerText = text;
+            bubble.classList.add('show');
+            setTimeout(() => {
+                bubble.classList.remove('show');
             }, 2000);
-            
-        } else if (appState.currentActivity === 2) {
-            // 2️⃣ Guess the Mommy (4 Questions, focus on "알 것 같은 느낌")
-            let qIndex = appState.progress[key].a2_guessed_count;
-            
-            // --- FIX: Revert free exploration reset logic ---
-            // Replay/Reset Logic for free access removed. If complete, show completion state.
-            if (qIndex >= content.words.length) { 
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 2 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const babyAnimal = content.animalData[qIndex];
-                const otherOptions = content.animalData.filter(a => a.name !== babyAnimal.name);
-                const incorrectOption = otherOptions[Math.floor(Math.random() * otherOptions.length)];
-                
-                appState.activeData = {
-                    index: qIndex,
-                    baby: babyAnimal,
-                    options: shuffleArray([babyAnimal, incorrectOption])
-                };
-            }
-
-            const qData = appState.activeData;
-            
-            simulateAiVoice("Who's your mommy?");
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Who's your mommy? (${qIndex + 1}/${content.words.length})</p>
-                    ${renderEmoji(qData.baby, 'baby', 'text-5xl', 'border-yellow-500', `simulateAiVoice('${escapeJS(qData.baby.name)}')`)}
-                    <div class="flex space-x-8">
-                        ${qData.options.map((opt, index) => {
-                            const escapedName = escapeJS(opt.name); 
-                            // Click plays the sound (울음소리) AND checks the answer
-                            const clickHandler = `simulateAiVoice('${escapeJS(opt.sound)}'); checkDay1Guess('${escapedName}')`;
-                            return `
-                            <div class="flex flex-col items-center cursor-pointer p-4 rounded-3xl bg-white hover:bg-yellow-50 transition-colors border-4 border-accent-pink shadow-md" onclick="${clickHandler}">
-                                ${renderEmoji(opt, 'mother', 'text-4xl', 'border-accent-pink')}
-                                <span class="mt-2 text-xl font-medium text-gray-800">${opt.name.toUpperCase()}</span>
-                            </div>
-                        `}).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
         }
-    }
 
-    /** Handles the selection in Guess the Mommy (Day 1, Activity 2) */
-    window.checkDay1Guess = function(selectedName) {
-        const key = 'day1';
-        const qData = appState.activeData;
-        
-        if (selectedName === qData.baby.name) {
-            showToast(`Yes! A ${selectedName}!`, true);
-            appState.progress[key].a2_guessed_count++;
-            appState.activeData = null; // Clear active data to load next question
-            renderApp(); 
-        } else {
-            simulateAiVoice("Let’s try again!");
-            showToast("Try again!", false);
-        }
-    }
+        // Egg Interaction (Main Scenario)
+        function interactEgg() {
+            if(isHatched) return;
 
+            // Animate
+            egg.classList.remove('animate-breathe');
+            egg.classList.add('animate-shake');
+            setTimeout(() => {
+                egg.classList.remove('animate-shake');
+                egg.classList.add('animate-breathe');
+            }, 400);
 
-    // ====================================================================
-    // Day 2: Word Master Day (4 Activities)
-    // ====================================================================
-    function renderDay2() {
-        const key = 'day2';
-        setAiMessage("Today is Word Master Day!");
-        const memo = renderMemo();
-
-        if (appState.currentActivity === 1) {
-            // 1️⃣ Listen & Find (소리 → 단어 그림, 4 Questions)
-            let qIndex = appState.progress[key].a1_listen_count;
-            // --- FIX: Revert free exploration reset logic ---
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 1 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const targetAnimal = content.animalData[qIndex];
-                const otherOptions = content.animalData.filter(a => a.name !== targetAnimal.name);
-                const options = shuffleArray([targetAnimal].concat(otherOptions.slice(0, 3)));
-                
-                appState.activeData = { index: qIndex, target: targetAnimal, options: options };
-            }
-            const qData = appState.activeData;
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Listen & Find (${qIndex + 1}/${content.words.length})</p>
-                    <button class="btn-primary text-white text-xl py-3 px-6 rounded-full shadow-lg" onclick="simulateAiVoice('${escapeJS(qData.target.sound.toUpperCase())}!')">
-                        🔊 Play Sound: "${qData.target.sound.toUpperCase()}"
-                    </button>
-                    <div id="word-find-options" class="grid grid-cols-2 gap-4 w-full max-w-sm">
-                        ${qData.options.map(animal => {
-                            const escapedName = escapeJS(animal.name);
-                            // Clicks play sound and checks answer
-                            const clickHandler = `simulateAiVoice('${escapeJS(animal.sound)}'); checkDay2Listen('${escapedName}', '${qData.target.name}')`;
-                            return `
-                            <div class="flex flex-col items-center cursor-pointer p-3 rounded-3xl bg-white hover:bg-yellow-50 transition-colors border-4 border-pink-400 shadow-md" onclick="${clickHandler}">
-                                ${renderEmoji(animal, 'mother', 'text-4xl')}
-                            </div>
-                        `}).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 2) {
-            // 2️⃣ Word Match (그림 → 단어 드래그 매칭 시뮬레이션, 4 Questions)
-            let qIndex = appState.progress[key].a2_match_count;
-            // --- FIX: Revert free exploration reset logic ---
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 2 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                appState.activeData = {
-                    index: qIndex,
-                    targets: shuffleArray([...content.animalData]),
-                    unmatched: new Set(content.words)
-                };
-            }
+            // Logic
+            clickCount++;
             
-            const { targets, unmatched } = appState.activeData;
-            const currentTarget = targets[qIndex];
-            
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-6 w-full">
-                    <p class="text-3xl font-bold text-gray-700">Match the Word (${qIndex + 1}/${content.words.length})</p>
-                    <div class="grid grid-cols-2 gap-8 w-full max-w-lg items-center">
-                        <!-- Target Image (Emoji) - Make clickable to speak word -->
-                        <div class="flex flex-col items-center">
-                            ${renderEmoji(currentTarget, 'mother', 'text-5xl', 'border-indigo-400', `simulateAiVoice('${escapeJS(currentTarget.name)}')`)}
-                        </div>
-                        <!-- Word Match Options (only unmatched words) -->
-                        <div id="word-match-options" class="flex flex-col space-y-3">
-                            ${shuffleArray([...content.words].filter(w => unmatched.has(w))).map(word => {
-                                const escapedWord = escapeJS(word);
-                                return `
-                                <div class="word-card bg-secondary text-indigo-900 text-2xl font-extrabold py-3 px-6 rounded-3xl shadow-md hover:shadow-lg transition-shadow text-center" onclick="simulateAiVoice('${escapedWord}'); checkDay2WordMatch('${word}', '${currentTarget.name}')">
-                                    ${word.toUpperCase()}
-                                </div>
-                            `}).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 3) {
-            // 3️⃣ Sound Match (소리 버튼 → 동물 그림, 4 Questions)
-            let qIndex = appState.progress[key].a3_sound_count;
-            // --- FIX: Revert free exploration reset logic ---
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 3 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const targetAnimal = content.animalData[qIndex];
-                const otherOptions = content.animalData.filter(a => a.name !== targetAnimal.name);
-                const options = shuffleArray([targetAnimal].concat(otherOptions.slice(0, 3)));
-                
-                appState.activeData = { index: qIndex, target: targetAnimal, options: options };
-            }
-            const qData = appState.activeData;
-            
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Sound Match (${qIndex + 1}/${content.words.length})</p>
-                    <button id="sound-play-button" class="bg-purple-500 text-white text-xl py-3 px-6 rounded-full shadow-lg" onclick="playDay2Sound('${escapeJS(qData.target.sound.toUpperCase())}')">
-                        🔊 Play Sound: "${qData.target.sound.toUpperCase()}"
-                    </button>
-                    <div id="sound-match-options" class="grid grid-cols-2 gap-4 w-full max-w-sm">
-                        ${qData.options.map(animal => {
-                            const escapedName = escapeJS(animal.name);
-                            // Clicks play sound and checks answer
-                            const clickHandler = `simulateAiVoice('${escapeJS(animal.sound)}'); checkDay2SoundMatch('${escapedName}', '${qData.target.name}')`;
-                            return `
-                            <div class="flex flex-col items-center cursor-pointer p-3 rounded-3xl bg-white hover:bg-purple-100 transition-colors border-4 border-indigo-400 shadow-md" onclick="${clickHandler}">
-                                ${renderEmoji(animal, 'mother', 'text-4xl')}
-                            </div>
-                        `}).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 4) {
-            // 4️⃣ Word Scramble (단어 철자 맞추기, 4 Questions)
-            let qIndex = appState.progress[key].a4_scramble_count;
-            // --- FIX: Revert free exploration reset logic ---
-            if (qIndex >= content.words.length) {
-                appState.progress[key].stamp = true; // Word Master 스탬프 획득 시뮬레이션
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 4 Completed! Word Master Stamp Acquired!</div>`;
-                return;
-            }
-            
-            const targetAnimal = content.animalData[qIndex];
-            const targetWord = targetAnimal.name.toUpperCase();
-            
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                appState.activeData = {
-                    index: qIndex,
-                    targetWord: targetWord,
-                    shuffledLetters: shuffleArray(targetWord.split('')),
-                    currentGuess: [],
-                    targetAnimal: targetAnimal
-                };
-            }
-            const qData = appState.activeData;
-            
-            // TTS: Speak word when activity loads
-            simulateAiVoice(qData.targetAnimal.name);
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Spell the Word (${qIndex + 1}/${content.words.length})</p>
-                    ${renderEmoji(qData.targetAnimal, 'mother', 'text-5xl', 'border-accent-pink', `simulateAiVoice('${escapeJS(qData.targetAnimal.name)}')`)}
-                    
-                    <!-- Constructed Word -->
-                    <div id="constructed-word" class="min-h-[3rem] bg-pink-100 border-4 border-accent-pink rounded-xl p-2 flex justify-center items-center text-3xl font-extrabold text-pink-700 shadow-inner w-full max-w-xs">
-                        ${qData.currentGuess.join('') || '...'}
-                    </div>
-
-                    <!-- Letter Cards -->
-                    <div id="letter-cards-area" class="flex flex-wrap justify-center gap-2 p-4 bg-gray-100 rounded-lg w-full max-w-md">
-                        ${qData.shuffledLetters.map((letter, index) => `
-                            <div id="letter-card-${index}" class="word-card bg-primary text-white text-2xl font-extrabold py-2 px-4 rounded-xl shadow-md hover:shadow-xl transition-shadow" onclick="checkDay2Scramble('${letter}', ${index})">
-                                ${letter}
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        }
-    }
-
-    // Day 2 Activity Handlers
-    window.checkDay2Listen = function(selectedName, correctName) {
-        const key = 'day2';
-        if (selectedName === correctName) {
-            showToast("Correct! Next sound.", true);
-            appState.progress[key].a1_listen_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Try again.");
-            showToast("Incorrect. Listen again.", false);
-        }
-    }
-
-    window.checkDay2WordMatch = function(selectedWord, correctName) {
-        const key = 'day2';
-        const qIndex = appState.progress[key].a2_match_count;
-        const currentTarget = appState.activeData.targets[qIndex];
-
-        // simulateAiVoice for the word is handled by the onclick handler on the card
-        
-        if (selectedWord.toLowerCase() === currentTarget.name) {
-            showToast(`${selectedWord.toUpperCase()} Matched!`, true);
-            appState.activeData.unmatched.delete(selectedWord.toLowerCase());
-            appState.progress[key].a2_match_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Try again.");
-            showToast("Wrong word. Try again.", false);
-        }
-    }
-
-    window.playDay2Sound = function(sound) {
-        simulateAiVoice(sound);
-    }
-
-    window.checkDay2SoundMatch = function(selectedName, correctName) {
-        const key = 'day2';
-        // simulateAiVoice for the animal name is handled by the onclick handler on the emoji
-        
-        if (selectedName === correctName) {
-            showToast("Correct! Sound and picture connected!", true);
-            appState.progress[key].a3_sound_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Wrong animal. Try again.");
-            showToast("Wrong animal. Listen again.", false);
-        }
-    }
-    
-    window.checkDay2Scramble = function(letter, index) {
-        const key = 'day2';
-        const qData = appState.activeData;
-        
-        if (qData.currentGuess.length < qData.targetWord.length) {
-            qData.currentGuess.push(letter);
-            const cardElement = document.getElementById(`letter-card-${index}`);
-            cardElement.classList.replace('bg-primary', 'bg-gray-400');
-            cardElement.onclick = null; // Disable further clicks on this specific card instance
-            document.getElementById('constructed-word').textContent = qData.currentGuess.join('');
-
-            if (qData.currentGuess.length === qData.targetWord.length) {
-                if (qData.currentGuess.join('') === qData.targetWord) {
-                    showToast("Word completed!", true);
-                    appState.progress[key].a4_scramble_count++;
-                    appState.activeData = null;
-                    setTimeout(renderApp, 1000);
-                } else {
-                    simulateAiVoice("Incorrect spelling. Try again.");
-                    showToast("Incorrect spelling. Try again. (Resetting)", false);
-                    setTimeout(() => {
-                        if (appState.activeData) {
-                            appState.activeData.currentGuess = [];
-                            renderApp(); 
-                        }
-                    }, 1500);
-                }
-            }
-        }
-    }
-
-    // ====================================================================
-    // Day 3: Sentence Builder Day (4 Activities)
-    // ====================================================================
-
-    function renderDay3() {
-        const key = 'day3';
-        const animalDog = content.animalData[0];
-        const animalCat = content.animalData[1];
-        setAiMessage("Let's build a sentence!");
-        const memo = renderMemo();
-
-
-        if (appState.currentActivity === 1) { // Free access
-            // 1️⃣ Say First (연상 말하기) - Dog
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Look at the picture and say!</p>
-                    ${renderEmoji(animalDog, 'mother', 'text-6xl', 'border-accent-pink', `simulateAiVoice('${escapeJS(animalDog.name)}')`)}
-                    <div class="speech-bubble speech-bubble-ai text-xl font-medium p-4 rounded-3xl shadow-md">
-                        AI Question: "Who's your mommy?"
-                    </div>
-                    <button class="bg-red-500 text-white text-lg font-bold py-3 px-8 rounded-full shadow-lg" onclick="simulateRecording(3, 'a1_said')">
-                        🎙️ Start Recording (Free Speech)
-                    </button>
-                    <p class="text-sm text-gray-500">(No judgment on correctness. Tap to proceed.)</p>
-                </div>
-            `;
-            actionButton.classList.add('hidden'); // Use direct button click
-
-        } else if (appState.currentActivity === 2) { 
-            // 2️⃣ Sentence Reveal - Dog
-            // If completed, just display it. If not, set up the reveal animation.
-            if (!appState.progress[key].a2_revealed) {
-                activityAreaElement.innerHTML = `
-                    ${memo}
-                    <div class="flex flex-col items-center space-y-8">
-                        <p class="text-3xl font-bold text-gray-700">Check the correct sentence!</p>
-                        ${renderEmoji(animalDog, 'mother', 'text-6xl', 'border-accent-pink', `simulateAiVoice('${escapeJS(animalDog.name)}')`)}
-                        <div id="sentence-reveal" class="text-4xl font-extrabold text-pink-600 opacity-0 transition-opacity duration-1000">
-                            ${animalDog.sentence}
-                        </div>
-                    </div>
-                `;
-                setTimeout(() => {
-                    const revealEl = document.getElementById('sentence-reveal');
-                    if (revealEl) {
-                        revealEl.classList.remove('opacity-0');
-                    }
-                    simulateAiVoice(animalDog.sentence);
-                    appState.progress[key].a2_revealed = true;
-                    actionButton.textContent = "Start Sentence Build";
-                    actionButton.onclick = () => navigateManual(1);
-                    actionButton.classList.remove('hidden');
-                }, 500);
-                actionButton.classList.add('hidden'); 
+            // Random Text Feedback
+            if(clickCount < 5) {
+                showBubble(sleepMessages[Math.floor(Math.random() * sleepMessages.length)]);
+            } else if (clickCount < 10) {
+                // Crack Stage
+                crack1.style.opacity = 1;
+                showBubble(crackMessages[Math.floor(Math.random() * crackMessages.length)]);
+            } else if (clickCount === 10) {
+                // More Crack
+                crack2.style.opacity = 1;
+                showBubble("어라? 금이 가고 있어!");
             } else {
-                 // Already revealed, display immediately
-                 activityAreaElement.innerHTML = `
-                    ${memo}
-                    <div class="flex flex-col items-center space-y-8">
-                        <p class="text-3xl font-bold text-gray-700">Check the correct sentence!</p>
-                        ${renderEmoji(animalDog, 'mother', 'text-6xl', 'border-accent-pink', `simulateAiVoice('${escapeJS(animalDog.name)}')`)}
-                        <div class="text-4xl font-extrabold text-pink-600">
-                            ${animalDog.sentence}
-                        </div>
-                    </div>
-                `;
-                actionButton.classList.add('hidden');
-            }
-
-
-        } else if (appState.currentActivity === 3) { // Free access
-            // 3️⃣ Sentence Build (리딩 핵심) - Dog sentence
-            renderSentenceBuilder(animalDog, 'a3_built_dog', key, memo);
-        } else if (appState.currentActivity === 4) { // Free access
-            // 4️⃣ Sentence Build (리딩 핵심) - Cat sentence (NEW)
-            renderSentenceBuilder(animalCat, 'a4_built_cat', key, memo);
-        } else {
-             activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Day 3 Completed!</div>`;
-             actionButton.classList.add('hidden');
-        }
-    }
-    
-    /** Renders the Sentence Builder interface for a given animal. */
-    function renderSentenceBuilder(animal, progressKey, dayKey, memo) {
-        const sentenceWords = animal.sentence.replace('.', '').split(' ');
-        const activityId = `${animal.name}_builder`;
-
-        // Reset data for replay
-        if (!appState.activeData || appState.activeData.id !== activityId || appState.activeData.currentIndex === sentenceWords.length) {
-            appState.activeData = {
-                id: activityId,
-                target: sentenceWords,
-                shuffled: shuffleArray([...sentenceWords]),
-                current: [],
-                currentIndex: 0,
-                progressKey: progressKey,
-                dayKey: dayKey
-            };
-            // Optional: Show message on reset
-            if (appState.activeData.currentIndex === sentenceWords.length) {
-                 setAiMessage("Sentence Build Completed! Starting over for replay.");
+                // HATCH!
+                hatchEgg();
             }
         }
 
-        const { shuffled, current } = appState.activeData;
-
-        activityAreaElement.innerHTML = `
-            ${memo}
-            <div class="flex flex-col items-center space-y-8 w-full">
-                <p class="text-3xl font-bold text-gray-700">Build the sentence: "${animal.sentence}"</p>
-                ${renderEmoji(animal, 'mother', 'text-5xl', 'border-accent-pink', `simulateAiVoice('${escapeJS(animal.name)}')`)}
-                
-                <!-- Constructed Sentence Area -->
-                <div id="constructed-sentence" class="min-h-[5rem] bg-indigo-50 border-4 border-indigo-300 rounded-xl p-4 flex flex-wrap justify-center items-center text-4xl font-extrabold text-indigo-700 shadow-inner w-full max-w-lg">
-                    ${current.join(' ')}${current.length > 0 ? '.' : '...'}
-                </div>
-
-                <!-- Word Cards -->
-                <div id="word-cards-area" class="flex flex-wrap justify-center gap-4 p-4 bg-gray-100 rounded-3xl w-full border-4 border-gray-300">
-                    ${shuffled.map((word, index) => {
-                        const isUsed = current.filter(w => w === word).length >= sentenceWords.filter(w => w === word).length;
-                        // TTS: Speak the word when clicking the card
-                        const escapedWord = escapeJS(word);
-                        const clickHandler = `simulateAiVoice('${escapedWord}'); buildSentence('${escapedWord}', ${index})`;
-                        return `
-                        <div id="word-card-${index}" 
-                             class="word-card ${isUsed ? 'bg-gray-400 opacity-50 cursor-default' : 'bg-secondary hover:shadow-xl' } text-indigo-900 text-2xl font-extrabold py-3 px-6 rounded-3xl shadow-md transition-shadow" 
-                             onclick="${isUsed ? '' : clickHandler}">
-                            ${word}
-                        </div>
-                    `}).join('')}
-                </div>
-            </div>
-        `;
-        actionButton.classList.add('hidden');
-    }
-
-    window.simulateRecording = function(day, progressKey) {
-        const key = `day${day}`;
-        appState.progress[key][progressKey] = true;
-        console.log(`[Recording Simulation] Day ${day} activity completed.`);
-        showToast("Recording Complete! Saved.", true);
-        
-        navigateManual(1);
-    }
-
-    window.buildSentence = function(word, index) {
-        const data = appState.activeData;
-        const cardElement = document.getElementById(`word-card-${index}`);
-
-        if (word === data.target[data.currentIndex]) {
-            data.current.push(word);
-            data.currentIndex++;
-            cardElement.classList.replace('bg-secondary', 'bg-gray-400');
-            cardElement.classList.add('opacity-50', 'cursor-default');
-            cardElement.onclick = null;
-            document.getElementById('constructed-sentence').textContent = data.current.join(' ') + (data.currentIndex === data.target.length ? '.' : '');
+        function playActivity(id) {
+            // Simulate playing
+            document.getElementById(`check${id}`).classList.remove('hidden');
             
-            showToast(`${word} is correct!`, true);
+            // Add XP
+            xp += 34; // 3 activities to fill
+            if(xp > 100) xp = 100;
+            growthBar.style.width = `${xp}%`;
 
-            if (data.currentIndex === data.target.length) {
-                appState.progress[data.dayKey][data.progressKey] = true;
-                simulateAiVoice(data.target.join(' ') + '.'); 
-                // Completion logic stops further interaction if the goal is met
-                setTimeout(() => {
-                    // Reset for replay mode only if explicitly navigating back
-                    // For now, we only update the activeData status to completed
-                    appState.activeData.currentIndex++; 
-                    navigateManual(1);
-                }, 1500);
-            }
-        } else {
-            simulateAiVoice("Incorrect order. Try again.");
-            showToast("Incorrect order. Try again.", false);
-        }
-    }
-
-    // ====================================================================
-    // Day 4: Story Use Day (3 Activities)
-    // ====================================================================
-    function renderDay4() {
-        const key = 'day4';
-        setAiMessage("Let's talk with the story!");
-        const memo = renderMemo();
-
-
-        if (appState.currentActivity === 1) {
-            // 1️⃣ Role-Play Talk (선택형 말하기, 4 Questions)
-            let qIndex = appState.progress[key].a1_roleplay_count;
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 1 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const targetAnimal = content.animalData[qIndex];
-                const otherSentences = content.animalData.filter(a => a.name !== targetAnimal.name).map(a => a.sentence);
-                const options = shuffleArray([targetAnimal.sentence, otherSentences[0], otherSentences[1]]);
-                
-                appState.activeData = { index: qIndex, targetSentence: targetAnimal.sentence, options: options, targetAnimal: targetAnimal };
-            }
-
-            const qData = appState.activeData;
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Role-Play: Who's your mommy? (${qIndex + 1}/${content.words.length})</p>
-                    ${renderEmoji(qData.targetAnimal, 'baby', 'text-5xl', 'border-pink-500', `simulateAiVoice('${escapeJS(qData.targetAnimal.name)}')`)}
-                    <div class="speech-bubble speech-bubble-ai text-xl font-medium p-4 rounded-3xl shadow-md">
-                        AI Question: "Who's your mommy?"
-                    </div>
-                    <div class="flex flex-col space-y-3 w-full max-w-md">
-                        ${qData.options.map(sentence => {
-                            const escapedSentence = escapeJS(sentence);
-                            // Click plays the sentence AND checks the answer
-                            return `
-                            <button class="bg-white border-4 border-accent-pink text-indigo-700 text-lg font-bold py-3 px-6 rounded-full shadow-md hover:bg-pink-100 transition-colors" onclick="simulateAiVoice('${escapedSentence}'); checkDay4RolePlay('${escapedSentence}')">
-                                ${sentence}
-                            </button>
-                        `}).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 2) {
-            // 2️⃣ Sound & Sentence (4 Questions)
-            let qIndex = appState.progress[key].a2_sound_count;
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 2 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const targetAnimal = content.animalData[qIndex];
-                const otherSentences = content.animalData.filter(a => a.name !== targetAnimal.name).map(a => a.sentence);
-                const options = shuffleArray([targetAnimal.sentence, otherSentences[0]]);
-                
-                appState.activeData = { index: qIndex, targetSentence: targetAnimal.sentence, options: options, targetAnimal: targetAnimal };
-            }
-            const qData = appState.activeData;
-            
-            const soundQuestion = `${qData.targetAnimal.sound.toUpperCase()}! Who's your mommy?`;
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Sound & Sentence (${qIndex + 1}/${content.words.length})</p>
-                    <button class="btn-primary text-white text-xl py-3 px-6 rounded-full shadow-lg" onclick="simulateAiVoice('${escapeJS(soundQuestion)}')">
-                        🔊 Play Sound & Question
-                    </button>
-                    <div class="flex flex-col space-y-3 w-full max-w-md">
-                        ${qData.options.map(sentence => {
-                            const escapedSentence = escapeJS(sentence);
-                            // Click plays the sentence AND checks the answer
-                            return `
-                            <button class="bg-white border-4 border-success text-green-700 text-lg font-bold py-3 px-6 rounded-full shadow-md hover:bg-green-100 transition-colors" onclick="simulateAiVoice('${escapedSentence}'); checkDay4SoundSentence('${escapedSentence}')">
-                                ${sentence}
-                            </button>
-                        `}).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 3 && !appState.progress[key].a3_order_correct) {
-            // 3️⃣ Story Order (순서 배열)
-            if (!appState.activeData || appState.activeData.id !== 'order') {
-                 appState.activeData = { 
-                    id: 'order', 
-                    target: content.animalData.map(a => a.name),
-                    shuffled: shuffleArray([...content.animalData.map(a => a.name)]),
-                    currentOrder: []
-                 };
-            }
-            const qData = appState.activeData;
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">Story Order: Click animals in order!</p>
-                    <div id="current-order" class="text-2xl font-extrabold text-gray-600 p-4 border-b-4 border-indigo-400 w-full max-w-md text-center rounded-xl bg-gray-100">
-                        Order: ${qData.currentOrder.map(n => n.toUpperCase()).join(' → ') || '...'}
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-4 w-full max-w-lg">
-                        ${qData.shuffled.map((name, index) => {
-                            const animal = content.animalData.find(a => name === animal.name); // Using name for finding data
-                            const isUsed = qData.currentOrder.includes(name);
-                            // Clicks play animal name and trigger order check
-                            const clickHandler = `simulateAiVoice('${escapeJS(name)}'); checkDay4Order('${name}', ${index})`;
-                            return `
-                                <div id="order-card-${name}" 
-                                    class="flex flex-col items-center p-3 rounded-3xl transition-colors border-4 ${isUsed ? 'border-gray-300 opacity-50 cursor-default' : 'border-indigo-400 hover:bg-indigo-100 cursor-pointer bg-white shadow-lg'}" 
-                                    onclick="${isUsed ? '' : clickHandler}">
-                                    ${renderEmoji(animal, 'mother', 'text-4xl')}
-                                    <span class="mt-2 text-lg font-medium text-gray-700">${name.toUpperCase()}</span>
-                                </div>
-                            `}).join('')}
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else {
-             activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Day 4 Completed!</div>`;
-             actionButton.classList.add('hidden');
-        }
-    }
-
-    // Day 4 Activity Handlers
-    window.checkDay4RolePlay = function(selectedSentence) {
-        const key = 'day4';
-        const qData = appState.activeData;
-
-        // TTS for sentence is now done BEFORE check in the onclick handler
-
-        if (selectedSentence === qData.targetSentence) {
-            showToast("Excellent! Correct sentence!", true);
-            appState.progress[key].a1_roleplay_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Try again. Which mommy was it?");
-            showToast("Try again. Which mommy was it?", false);
-        }
-    }
-
-    window.checkDay4SoundSentence = function(selectedSentence) {
-        const key = 'day4';
-        const qData = appState.activeData;
-        
-        // TTS for sentence is now done BEFORE check in the onclick handler
-
-        if (selectedSentence === qData.targetSentence) {
-            showToast("Correct! Sound and sentence match!", true);
-            appState.progress[key].a2_sound_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Wrong sentence. Listen to the sound again.");
-            showToast("Wrong sentence. Listen to the sound again.", false);
-        }
-    }
-
-    window.checkDay4Order = function(selectedName, index) {
-        const key = 'day4';
-        const qData = appState.activeData;
-        // TTS for animal name is done BEFORE check in the onclick handler
-
-        qData.currentOrder.push(selectedName);
-
-        document.getElementById(`order-card-${selectedName}`).classList.replace('border-indigo-400', 'border-gray-300');
-        document.getElementById(`order-card-${selectedName}`).classList.replace('hover:bg-indigo-100', 'opacity-50');
-        document.getElementById(`order-card-${selectedName}`).classList.add('cursor-default');
-        document.getElementById(`order-card-${selectedName}`).onclick = null;
-        document.getElementById('current-order').textContent = `Order: ${qData.currentOrder.map(n => n.toUpperCase()).join(' → ')}`;
-
-        if (qData.currentOrder.length === qData.target.length) {
-            const isCorrect = qData.currentOrder.every((name, i) => name === qData.target[i]);
-            
-            if (isCorrect) {
-                showToast("Story order correct!", true);
-                appState.progress[key].a3_order_correct = true;
-                appState.activeData = null;
-                setTimeout(renderApp, 1000);
+            // Trigger Egg Reaction based on XP
+            if(!isHatched) {
+                interactEgg(); // Play counts as interaction
+                interactEgg(); // Bonus interaction
             } else {
-                simulateAiVoice("Incorrect order. Try again.");
-                showToast("Incorrect order. Try again. (Resetting)", false);
+                showBubble("와! 에너지가 넘쳐!");
+                character.classList.add('animate-bounce');
+                setTimeout(() => character.classList.remove('animate-bounce'), 1000);
+            }
+        }
+
+        function hatchEgg() {
+            isHatched = true;
+            showBubble("우와아아앙!");
+            
+            // Effect
+            createConfetti();
+            
+            // Transition
+            egg.style.transform = "scale(1.2)";
+            egg.style.opacity = "0";
+            
+            setTimeout(() => {
+                egg.style.display = 'none';
+                character.classList.remove('hidden');
+                character.classList.add('flex');
+                showBubble(hatchMessages[0]);
+                
+                // Hide cards temporarily to focus on character
+                cardSection.style.transform = "translateY(150px)";
                 setTimeout(() => {
-                    appState.activeData.currentOrder = [];
-                    renderApp(); 
+                    cardSection.style.transform = "translateY(0)";
                 }, 2000);
+            }, 500);
+        }
+
+        function talkCharacter() {
+            showBubble(charMessages[Math.floor(Math.random() * charMessages.length)]);
+        }
+
+        function toggleMode() {
+            isParentMode = !isParentMode;
+            const childMode = document.getElementById('childMode');
+            const parentMode = document.getElementById('parentMode');
+            const btn = document.getElementById('modeBtn');
+
+            if(isParentMode) {
+                parentMode.classList.remove('hidden');
+                parentMode.classList.add('flex');
+                btn.innerText = "아이 모드로 돌아가기";
+                btn.classList.replace('text-slate-500', 'text-white');
+                btn.classList.replace('bg-white/80', 'bg-slate-800');
+            } else {
+                parentMode.classList.add('hidden');
+                parentMode.classList.remove('flex');
+                btn.innerText = "부모 모드 OFF";
+                btn.classList.replace('text-white', 'text-slate-500');
+                btn.classList.replace('bg-slate-800', 'bg-white/80');
             }
         }
-    }
 
-    // ====================================================================
-    // Day 5: Show & Check Day (3 Activities)
-    // ====================================================================
-
-    function renderDay5() {
-        const key = 'day5';
-        setAiMessage("Book Complete!");
-        const memo = renderMemo();
-
-
-        if (appState.currentActivity === 1) {
-            // 1️⃣ Word Check (소리 → 그림, 4 Questions)
-            let qIndex = appState.progress[key].a1_word_count;
-            // --- FIX: Revert free exploration reset logic ---
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 1 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const targetAnimal = content.animalData[qIndex];
-                const otherOptions = content.animalData.filter(a => a.name !== targetAnimal.name);
-                const options = shuffleArray([targetAnimal].concat(otherOptions.slice(0, 3)));
-                
-                appState.activeData = { index: qIndex, target: targetAnimal, options: options };
-            }
-            const qData = appState.activeData;
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8 w-full">
-                    <p class="text-3xl font-bold text-gray-700">Weekly Check: Word Test (${qIndex + 1}/${content.words.length})</p>
-                    <div class="p-6 border-4 border-gray-300 rounded-3xl shadow-inner w-full max-w-lg flex flex-col items-center space-y-4 bg-white">
-                        <p class="text-xl text-gray-600">Listen to the sound and choose the picture.</p>
-                        <button class="bg-red-500 text-white text-xl py-2 px-4 rounded-full shadow-lg" onclick="simulateAiVoice('${escapeJS(qData.target.sound.toUpperCase())}!')">
-                            🔊 Play Sound
-                        </button>
-                        <div class="grid grid-cols-2 gap-4 mt-4">
-                            ${qData.options.map(animal => {
-                                const escapedName = escapeJS(animal.name);
-                                const clickHandler = `simulateAiVoice('${escapedName}'); checkDay5Word('${escapedName}')`;
-                                return `
-                                <div class="flex flex-col items-center cursor-pointer p-2 rounded-3xl bg-white hover:bg-red-50 transition-colors border-4 border-red-400 shadow-md" onclick="${clickHandler}">
-                                    ${renderEmoji(animal, 'mother', 'text-4xl')}
-                                </div>
-                            `}).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 2) {
-            // 2️⃣ Sentence Check (그림 → 문장, 4 Questions)
-            let qIndex = appState.progress[key].a2_sentence_count;
-            // --- FIX: Revert free exploration reset logic ---
-            if (qIndex >= content.words.length) {
-                actionButton.classList.add('hidden');
-                activityAreaElement.innerHTML = `${memo}<div class="text-3xl text-success-600 font-bold">Activity 2 Completed!</div>`;
-                return;
-            }
-
-            if (!appState.activeData || appState.activeData.index !== qIndex) {
-                const targetAnimal = content.animalData[qIndex];
-                const otherSentences = content.animalData.filter(a => a.name !== targetAnimal.name).map(a => a.sentence);
-                const options = shuffleArray([targetAnimal.sentence, otherSentences[0], otherSentences[1]]);
-                
-                appState.activeData = { index: qIndex, targetSentence: targetAnimal.sentence, options: options, targetAnimal: targetAnimal };
-            }
-            const qData = appState.activeData;
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8 w-full">
-                    <p class="text-3xl font-bold text-gray-700">Weekly Check: Sentence Test (${qIndex + 1}/${content.words.length})</p>
-                    <div class="p-6 border-4 border-gray-300 rounded-3xl shadow-inner w-full max-w-lg flex flex-col items-center space-y-4 bg-white">
-                        <p class="text-xl text-gray-600">Choose the sentence that matches the picture.</p>
-                        ${renderEmoji(qData.targetAnimal, 'mother', 'text-5xl', 'border-indigo-400', `simulateAiVoice('${escapeJS(qData.targetAnimal.name)}')`)}
-                        <div class="flex flex-col space-y-3 w-full">
-                            ${qData.options.map(sentence => {
-                                const escapedSentence = escapeJS(sentence);
-                                // Click plays sentence and checks the answer
-                                return `
-                                <button class="bg-white border-4 border-indigo-400 text-indigo-700 text-md font-bold py-3 px-6 rounded-full shadow-md hover:bg-indigo-100 transition-colors" onclick="simulateAiVoice('${escapedSentence}'); checkDay5Sentence('${escapedSentence}')">
-                                    ${sentence}
-                                </button>
-                            `}).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else if (appState.currentActivity === 3 && !appState.progress[key].a3_recorded) {
-            // 3️⃣ My Voice Portfolio (결과물)
-            const randomAnimal = content.animalData[Math.floor(Math.random() * content.animalData.length)];
-            const sentencePlaceholder = randomAnimal.sentence.replace(randomAnimal.name, '___');
-
-            activityAreaElement.innerHTML = `
-                ${memo}
-                <div class="flex flex-col items-center space-y-8">
-                    <p class="text-3xl font-bold text-gray-700">My Voice Portfolio: Record your sentence!</p>
-                    
-                    <div class="p-8 bg-yellow-100 border-4 border-yellow-400 rounded-3xl shadow-xl text-center">
-                        <p class="text-2xl font-semibold text-gray-800">Sentence to record:</p>
-                        <p class="text-5xl font-extrabold text-yellow-700 mt-2">${sentencePlaceholder}</p>
-                        <p class="text-sm text-gray-500 mt-2">(Say: ${randomAnimal.sentence})</p>
-                    </div>
-
-                    <button class="bg-red-500 text-white text-lg font-bold py-3 px-8 rounded-full shadow-lg" onclick="simulateRecording(5, 'a3_recorded')">
-                        🎙️ Start Recording
-                    </button>
-                    
-                    <div class="mt-4 p-4 bg-gray-100 rounded-3xl w-full max-w-md border-4 border-gray-300 shadow-inner">
-                        <p class="text-lg font-semibold text-gray-700">Parent View:</p>
-                        <p class="text-sm text-gray-600">"Ah, they can say this sentence from the book." (Voice sample saved simulation)</p>
-                    </div>
-                </div>
-            `;
-            actionButton.classList.add('hidden');
-        } else {
-             renderDayComplete(key, "Book 1 Finalized!", true);
-        }
-    }
-
-    // Day 5 Activity Handlers
-    window.checkDay5Word = function(selectedName) {
-        const key = 'day5';
-        const qData = appState.activeData;
-
-        if (selectedName === qData.target.name) {
-            showToast("Word Check Success! Next Question.", true);
-            appState.progress[key].a1_word_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Try again.");
-            showToast("Try again. Choose the correct animal.", false);
-        }
-    }
-
-    window.checkDay5Sentence = function(selectedSentence) {
-        const key = 'day5';
-        const qData = appState.activeData;
-
-        if (selectedSentence === qData.targetSentence) {
-            showToast("Sentence Check Success! Next Question.", true);
-            appState.progress[key].a2_sentence_count++;
-            appState.activeData = null;
-            renderApp();
-        } else {
-            simulateAiVoice("Wrong sentence. Try again.");
-            showToast("Wrong sentence. Try again.", false);
-        }
-    }
-
-    // ====================================================================
-    // Shared UI Helpers
-    // ====================================================================
-
-    function setAiMessage(message) {
-        aiMessageElement.innerHTML = `
-            <div class="speech-bubble speech-bubble-ai text-2xl font-extrabold p-4 rounded-3xl shadow-xl">
-                ${message}
-            </div>
-        `;
-    }
-
-    function renderDayNavigation() {
-        dayNavElement.innerHTML = '';
-        for (let i = 1; i <= 5; i++) {
-            const dayKey = `day${i}`;
-            const isCurrent = appState.currentDay === i;
-            const isCompleted = appState.progress[dayKey] && appState.progress[dayKey].completed;
+        function createConfetti() {
+            const colors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+            const container = document.getElementById('confetti-container');
             
-            // Custom styles for Day buttons to ensure visibility and clear indication
-            let customClass = isCurrent ? 'day-btn-current' : (isCompleted ? 'day-btn-completed' : 'bg-gray-300 text-gray-600 border-gray-400');
-
-            const button = document.createElement('button');
-            button.className = `font-extrabold py-2 px-4 rounded-full shadow-md transition-colors text-sm md:text-base border-2 ${customClass}`;
-            button.textContent = `Day ${i}`;
-            button.onclick = () => {
-                // Free navigation: allow navigating to any day
-                appState.currentDay = i;
-                appState.currentActivity = 1; // Reset activity when changing day
-                appState.activeData = null; // Clear active quiz data
-                renderApp();
-            };
-            dayNavElement.appendChild(button);
+            for (let i = 0; i < 50; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = -10 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                
+                container.appendChild(conf);
+                
+                setTimeout(() => {
+                    conf.remove();
+                }, 5000);
+            }
         }
-    }
-
-    function renderDayComplete(key, message, isFinal = false) {
-        activityAreaElement.innerHTML = `
-            <div class="flex flex-col items-center justify-center space-y-6 text-center">
-                <div class="text-6xl animate-bounce">🎉</div>
-                <h2 class="text-4xl font-extrabold text-success-600">${message}</h2>
-                ${isFinal ? 
-                    `<p class="text-2xl text-gray-700 font-bold">Book 1 COMPLETE Badge Acquired!</p>
-                     ${renderEmoji({motherEmoji: '🏅'}, 'mother', 'text-6xl', 'border-yellow-600')}
-                    ` 
-                    : 
-                    `<p class="text-xl text-gray-600">Navigate to other Days freely.</p>`
-                }
-            </div>
-        `;
-        actionButton.classList.add('hidden'); // Hide internal button on complete screen
-    }
-
-    // --- Helper for array shuffling (like options in a quiz) ---
-    function shuffleArray(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
-        return array;
-    }
-
-    // --- Initialization ---
-    document.addEventListener('DOMContentLoaded', () => {
-        // --- DOM Elements Initialization (BUG FIX: Moved from global declaration) ---
-        dayNavElement = document.getElementById('day-navigation');
-        aiMessageElement = document.getElementById('ai-message');
-        activityAreaElement = document.getElementById('activity-area');
-        actionButton = document.getElementById('main-action-button');
-        // Manual Navigation Elements
-        activityCounter = document.getElementById('activity-counter');
-        prevActivityButton = document.getElementById('prev-activity-button');
-        nextActivityButton = document.getElementById('next-activity-button');
-        feedbackToast = document.getElementById('feedback-toast');
-
-        // Check if TTS is supported and show warning
-        ttsWarning = document.getElementById('tts-warning');
-        if (synth) {
-            ttsWarning.classList.remove('hidden');
-        }
-
-
-        // Load initial state (simulated persistence)
-        const savedState = localStorage.getItem('learningAppState');
-        if (savedState) {
-            appState = JSON.parse(savedState);
-        }
-
-        // Start the application render
-        renderApp();
-
-        // Simulate state saving on window unload/close
-        window.onbeforeunload = () => {
-            localStorage.setItem('learningAppState', JSON.stringify(appState));
-        };
-    });
-
-</script>
-
+    </script>
 </body>
 </html>
